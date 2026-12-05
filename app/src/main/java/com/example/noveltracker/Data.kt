@@ -11,7 +11,7 @@ import java.util.UUID
 val READING = listOf("Not Started", "Running", "Completed", "Aborted")
 val NOVEL_STATUS = listOf("Running", "Completed")
 val LIKELY = listOf("Yes", "Maybe", "No")
-val DL_SOURCES = listOf("rule", "sheet", "manual")
+val DL_SOURCES = listOf("rule", "sheet", "manual", "windows")
 
 data class Novel(
     /** Stable ID: the identity used for matching across imports/devices. */
@@ -22,7 +22,7 @@ data class Novel(
     val currentCount: Int = 0,
     /** Chapters 1..N are downloaded (assumed contiguous). */
     val downloadedThrough: Int = 0,
-    /** rule = computed from Converted/Sent, sheet = recorded in your sheet, manual = typed in the app. */
+    /** rule = computed from Converted/Sent, sheet = recorded in your sheet, manual = typed in the app, windows = set from the Windows app. */
     val downloadedSource: String = "rule",
     val likely: String = "Yes",
     val lastChecked: String = "",
